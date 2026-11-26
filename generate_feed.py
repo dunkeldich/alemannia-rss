@@ -123,7 +123,7 @@ def build_feed(items: list[dict]) -> str:
             f'<link>{html.escape(item["url"])}</link>',
             f'<guid isPermaLink="false">{guid}</guid>',
             f'<pubDate>{email.utils.format_datetime(item["published"])}</pubDate>',
-            f'<description>{cdata(item["description"])}</description>',
+            f'<description>{cdata("Alemannia Aachen\n\n" + item["description"])}</description>',
             '</item>',
         ])
     channel.extend(['</channel>', '</rss>', ''])
