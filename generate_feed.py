@@ -94,6 +94,12 @@ def scrape() -> list[dict]:
         raise RuntimeError("Keine Nachrichten gefunden. Vermutlich hat sich das HTML der Quellseite geändert.")
 
     items.sort(key=lambda i: i["published"], reverse=True)
+        items.insert(0, {
+        "title": "TEST: Quellenkennzeichnung",
+        "url": SOURCE_URL + "#rss-quellentest",
+        "description": "Dies ist ein Testeintrag zur Darstellung der Quellenkennzeichnung in Tickaroo.",
+        "published": datetime.now(TZ),
+    })
     return items[:MAX_ITEMS]
 
 
