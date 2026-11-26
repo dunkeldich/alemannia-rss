@@ -95,13 +95,6 @@ def scrape() -> list[dict]:
 
     items.sort(key=lambda i: i["published"], reverse=True)
 
-    items.insert(0, {
-        "title": "TEST: Quellenkennzeichnung",
-        "url": SOURCE_URL + "#rss-quellentest",
-        "description": "Dies ist ein Testeintrag zur Darstellung der Quellenkennzeichnung in Tickaroo.",
-        "published": datetime.now(TZ),
-    })
-
     return items[:MAX_ITEMS]
 
 
